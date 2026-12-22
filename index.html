@@ -1,682 +1,108 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dinas Pemadam Kebakaran dan Penyelamatan Kabupaten Bojonegoro</title>
-    <link rel="icon" href="logo1.png" type="image/png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        :root {
-            --primary: #d32f2f;
-            --primary-dark: #b71c1c;
-            --secondary: #ff9800;
-            --light: #f8f9fa;
-            --dark: #333;
-            --gray: #6c757d;
-        }
-        
-        body {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            color: var(--dark);
-            line-height: 1.6;
-            min-height: 100vh;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: white;
-            padding: 25px 0;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        header::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,128L48,144C96,160,192,192,288,186.7C384,181,480,139,576,138.7C672,139,768,181,864,197.3C960,213,1056,203,1152,181.3C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
-            background-size: cover;
-            background-position: bottom;
-        }
-        
-        .logo-container {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            margin-bottom: 20px;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .logo {
-            width: 100px;
-            height: 100px;
-            background: white;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: var(--primary);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            transition: transform 0.3s ease;
-            overflow: hidden;
-        }
-        
-        .logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            padding: 8px;
-        }
-        
-        .logo:hover {
-            transform: translateY(-5px);
-        }
-        
-        h1 {
-            font-size: 2rem;
-            margin-bottom: 10px;
-            position: relative;
-            z-index: 1;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
-        }
-        
-        .bio {
-            font-style: italic;
-            font-size: 1rem;
-            opacity: 0.9;
-            position: relative;
-            z-index: 1;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
-        .header2 {
-            background: linear-gradient(135deg, var(--secondary) 0%, #f57c00 100%);
-            color: white;
-            padding: 18px 0;
-            text-align: center;
-            font-weight: bold;
-            font-size: 1.2rem;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-        }
-        
-        .content {
-            padding: 40px 0;
-        }
-        
-        .contact-section {
-            background-color: white;
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            margin-bottom: 40px;
-            border-left: 5px solid var(--primary);
-        }
-        
-        .contact-title {
-            color: var(--primary);
-            margin-bottom: 25px;
-            text-align: center;
-            font-size: 1.8rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-        
-        .contact-title i {
-            font-size: 1.5rem;
-        }
-        
-        .contact-list {
-            list-style-type: none;
-        }
-        
-        .contact-item {
-            padding: 18px;
-            border-bottom: 1px solid #eee;
-            display: flex;
-            flex-direction: column;
-            transition: background-color 0.3s;
-            border-radius: 8px;
-        }
-        
-        .contact-item:hover {
-            background-color: #f8f9fa;
-        }
-        
-        .contact-item:last-child {
-            border-bottom: none;
-        }
-        
-        .pos-name {
-            font-weight: bold;
-            color: var(--dark);
-            margin-bottom: 8px;
-            font-size: 1.1rem;
-        }
-        
-        .phone-number {
-            color: var(--primary);
-            font-weight: bold;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            font-size: 1.1rem;
-        }
-        
-        .phone-number a {
-            color: inherit;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        
-        .phone-number a:hover {
-            color: var(--primary-dark);
-        }
-        
-        .map-link {
-            color: var(--secondary);
-            text-decoration: none;
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            transition: color 0.3s;
-            font-weight: 500;
-        }
-        
-        .map-link:hover {
-            color: #e65100;
-        }
-        
-        .icon {
-            margin-right: 10px;
-            font-size: 1.2rem;
-        }
-        
-        .links-section {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-            margin-top: 40px;
-        }
-        
-        .link-button {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: white;
-            padding: 15px 30px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-        }
-        
-        .link-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
-        }
-        
-        .link-button.secondary {
-            background: linear-gradient(135deg, var(--secondary) 0%, #f57c00 100%);
-        }
-        
-        footer {
-            background: linear-gradient(135deg, var(--dark) 0%, #212529 100%);
-            color: white;
-            text-align: center;
-            padding: 30px 0;
-            margin-top: 50px;
-        }
-        
-        .emergency-note {
-            background-color: #fff3cd;
-            border: 1px solid #ffeaa7;
-            border-radius: 8px;
-            padding: 15px;
-            margin-top: 20px;
-            text-align: center;
-            color: #856404;
-            font-weight: 500;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontak Pos Damkar Kabupaten Bojonegoro</title>
+<meta name="description" content="Nomor WhatsApp 10 pos Damkar Kabupaten Bojonegoro. Layanan 24 jam, gratis.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="logo1.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<style>
+:root{--red:#C8372D;--ink:#222;--mute:#666;--line:#ECECEC;--bg:#FAF8F7;--wa:#1E8E50}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Figtree,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:480px;margin:0 auto;padding:24px 16px 32px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:12px}
 
-        /* Style untuk tombol salin */
-        .copy-btn {
-            background: #4CAF50;
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            margin-left: 10px;
-            transition: background 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
+header{text-align:center;margin-bottom:20px}
+.logos{display:flex;justify-content:center;gap:10px;margin-bottom:12px}
+.logos img{width:56px;height:56px;object-fit:contain}
+h1{font-size:1.25rem;font-weight:800;line-height:1.25}
+.lead{color:var(--mute);font-size:.95rem;margin-top:4px}
+.lead b{color:var(--red)}
 
-        .copy-btn:hover {
-            background: #45a049;
-        }
+.list{display:flex;flex-direction:column;gap:10px}
+.pos{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px 16px;
+  transition:border-color .2s,box-shadow .2s,transform .2s}
+@media (hover:hover){.pos:hover{border-color:#E7C4C0;box-shadow:0 6px 18px rgba(200,55,45,.08);transform:translateY(-2px)}}
+.info{flex:1;min-width:0}
+.name{font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{font-size:1.05rem;font-weight:600;color:var(--mute);white-space:nowrap}
+.tag{font-size:.75rem;color:#8A5A00}
+.acts{display:flex;gap:6px;flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:999px;
+  font:inherit;font-weight:700;font-size:.95rem;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;
+  transition:transform .12s ease,background .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active{transform:scale(.94)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn svg{width:20px;height:20px;fill:currentColor}
 
-        .copy-btn.copied {
-            background: #2196F3;
-        }
+.note{margin-top:16px;font-size:.88rem;color:var(--mute);text-align:center}
+.site{display:flex;margin-top:16px;width:100%;min-height:48px;justify-content:center;align-items:center;border-radius:999px;
+  background:#fff;border:1px solid var(--line);font-weight:700;transition:transform .12s ease}
+.site:active{transform:scale(.97)}
+footer{text-align:center;color:#999;font-size:.8rem;margin-top:22px}
 
-        .phone-container {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: #4CAF50;
-            color: white;
-            padding: 15px 20px;
-            border-radius: 5px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            z-index: 1000;
-            transform: translateX(150%);
-            transition: transform 0.3s ease;
-        }
-
-        .notification.show {
-            transform: translateX(0);
-        }
-
-        @media (min-width: 768px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-            
-            .contact-item {
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-            }
-            
-            .contact-info {
-                display: flex;
-                flex-direction: column;
-                flex: 1;
-            }
-            
-            .phone-number {
-                margin-bottom: 0;
-            }
-            
-            .map-link {
-                width: 180px;
-                justify-content: flex-end;
-            }
-        }
-        
-        @media (max-width: 767px) {
-            .logo-container {
-                gap: 15px;
-            }
-            
-            .logo {
-                width: 80px;
-                height: 80px;
-            }
-            
-            h1 {
-                font-size: 1.6rem;
-            }
-            
-            .header2 {
-                font-size: 1rem;
-                padding: 15px 10px;
-            }
-            
-            .contact-section {
-                padding: 20px;
-            }
-            
-            .contact-title {
-                font-size: 1.5rem;
-            }
-
-            .phone-container {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 5px;
-            }
-
-            .copy-btn {
-                margin-left: 0;
-                align-self: flex-start;
-            }
-        }
-    </style>
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:active,.site:active,.pos:hover{transform:none!important}}
+</style>
 </head>
 <body>
-    <!-- Notification untuk salin nomor -->
-    <div class="notification" id="copyNotification">
-        <i class="fas fa-check-circle"></i> Nomor berhasil disalin!
+<div class="wrap">
+  <header>
+    <div class="logos">
+      <img src="logo1.png" alt="Logo Kabupaten Bojonegoro">
+      <img src="logo2.png" alt="Logo Damkar">
     </div>
+    <h1>Damkar Kabupaten Bojonegoro</h1>
+    <p class="lead">Hubungi pos terdekat · 24 jam · <b>gratis</b></p>
+  </header>
 
-    <header>
-        <div class="container">
-            <div class="logo-container">
-                <div class="logo">
-                    <img src="logo1.png" alt="Logo Dinas Pemadam Kebakaran 1">
-                </div>
-                <div class="logo">
-                    <img src="logo2.png" alt="Logo Dinas Pemadam Kebakaran 2">
-                </div>
-            </div>
-            <h1>Dinas Pemadam Kebakaran dan Penyelamatan</h1>
-            <p class="bio">Kabupaten Bojonegoro</p>
-            <p class="bio">Akun resmi Dinas Pemadam Kebakaran dan Penyelamatan Kab. Bojonegoro</p>
-        </div>
-    </header>
-    
-    <div class="header2">
-        <div class="container">
-            <i class="fas fa-phone-alt"></i> Hubungi pos damkar terdekat, layanan 24 jam gratis tidak dipungut biaya apapun
-        </div>
+  <main class="list" id="list"></main>
+
+  <p class="note">Jika WhatsApp masih centang satu, coba lagi atau telepon biasa.</p>
+  <a class="site" href="https://dindamkar.bojonegorokab.go.id/" target="_blank" rel="noopener">Website Resmi Damkar Bojonegoro</a>
+
+  <footer>&copy; 2026 Dinas Pemadam Kebakaran dan Penyelamatan Kab. Bojonegoro</footer>
+</div>
+
+<script>
+/* Sumber: DAFTAR_POS_DAMKAR.md (17 Des 2026), sama dengan Pantau Damkar. Hanya data pos resmi. */
+const POS = [
+  ['Kota (MAKO)', '0823 3066 8443', 'YTjspBdRs5Bdqyvp6'],
+  ['Baureno',     '0811 3471 446',  't4nDbDQQcg4z1sQAA', 1],
+  ['Padangan',    '0811 3471 448',  'hDmbBw8vqv1aaSMz6'],
+  ['Kedungadem',  '0811 3487 037',  'XQTtVxDiQUpF5ms9A', 1],
+  ['Sekar',       '0811 3487 038',  'B2v2JsVALNvprdWc9'],
+  ['Ngambon',     '0811 3487 039',  '21rcrU8iKYybjs6AA'],
+  ['Temayang',    '0811 3471 447',  'eoNQx86e1CvSk8tm9'],
+  ['Ngraho',      '0821 3121 9971', '3cyYyz6EtXTnLdfe8'],
+  ['Ngasem',      '0823 4943 0055', 'jSMojJPV95nw93Kc6'],
+  ['Sumberrejo',  '0823 4943 0066', 'u2ZkjT3j2S5M41478']
+];
+const I = {
+  wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>',
+  tel:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>',
+  map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'
+};
+const d = s => s.replace(/\D/g,'');
+document.getElementById('list').innerHTML = POS.map(([n,t,m,w]) => `
+  <div class="pos">
+    <div class="info">
+      <div class="name">Pos ${n}</div>
+      <div class="num">${t.replace(/ /g,'-')}</div>
+      ${w ? '<div class="tag">Titik Maps diperbarui</div>' : ''}
     </div>
-    
-    <div class="content">
-        <div class="container">
-            <div class="contact-section">
-                <h2 class="contact-title"><i class="fas fa-address-book"></i> Kontak Pos Damkar</h2>
-                <ul class="contact-list">
-                    <li class="contact-item">
-                        <div class="contact-info">
-                            <div class="pos-name">Call Center</div>
-                            <div class="phone-container">
-                                <div class="phone-number">
-                                    <span class="icon"><i class="fas fa-phone"></i></span>
-                                    (0353) 113
-                                </div>
-                                <button class="copy-btn" onclick="copyNumber('(0353) 113')">
-                                    <i class="far fa-copy"></i> Salin
-                                </button>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="contact-item">
-                        <div class="contact-info">
-                            <div class="pos-name">Pos Kota Bojonegoro</div>
-                            <div class="phone-container">
-                                <div class="phone-number">
-                                    <span class="icon"><i class="fab fa-whatsapp"></i></span>
-                                    <a href="https://wa.me/6282330668443" target="_blank">0823-3066-8443</a>
-                                </div>
-                                <button class="copy-btn" onclick="copyNumber('082330668443')">
-                                    <i class="far fa-copy"></i> Salin
-                                </button>
-                            </div>
-                        </div>
-                        <a href="https://maps.app.goo.gl/A2VDTfLPSzivf2dk9" target="_blank" class="map-link">
-                            <span class="icon"><i class="fas fa-map-marker-alt"></i></span> Lihat di Google Maps
-                        </a>
-                    </li>
-                    <li class="contact-item">
-                        <div class="contact-info">
-                            <div class="pos-name">Pos Baureno</div>
-                            <div class="phone-container">
-                                <div class="phone-number">
-                                    <span class="icon"><i class="fab fa-whatsapp"></i></span>
-                                    <a href="https://wa.me/628113471446" target="_blank">0811-3471-446</a>
-                                </div>
-                                <button class="copy-btn" onclick="copyNumber('08113471446')">
-                                    <i class="far fa-copy"></i> Salin
-                                </button>
-                            </div>
-                        </div>
-                        <a href="https://maps.app.goo.gl/sLFNhrTWbhkY9Xaz9" target="_blank" class="map-link">
-                            <span class="icon"><i class="fas fa-map-marker-alt"></i></span> Lihat di Google Maps
-                        </a>
-                    </li>
-                    <li class="contact-item">
-                        <div class="contact-info">
-                            <div class="pos-name">Pos Padangan</div>
-                            <div class="phone-container">
-                                <div class="phone-number">
-                                    <span class="icon"><i class="fab fa-whatsapp"></i></span>
-                                    <a href="https://wa.me/628113471448" target="_blank">0811-3471-448</a>
-                                </div>
-                                <button class="copy-btn" onclick="copyNumber('08113471448')">
-                                    <i class="far fa-copy"></i> Salin
-                                </button>
-                            </div>
-                        </div>
-                        <a href="https://maps.app.goo.gl/aqqdKJRAiXVFWaNF6" target="_blank" class="map-link">
-                            <span class="icon"><i class="fas fa-map-marker-alt"></i></span> Lihat di Google Maps
-                        </a>
-                    </li>
-                    <li class="contact-item">
-                        <div class="contact-info">
-                            <div class="pos-name">Pos Kedungadem</div>
-                            <div class="phone-container">
-                                <div class="phone-number">
-                                    <span class="icon"><i class="fab fa-whatsapp"></i></span>
-                                    <a href="https://wa.me/628113487037" target="_blank">0811-3487-037</a>
-                                </div>
-                                <button class="copy-btn" onclick="copyNumber('08113487037')">
-                                    <i class="far fa-copy"></i> Salin
-                                </button>
-                            </div>
-                        </div>
-                        <a href="https://maps.app.goo.gl/9iv81pEBGW8LRjfFA" target="_blank" class="map-link">
-                            <span class="icon"><i class="fas fa-map-marker-alt"></i></span> Lihat di Google Maps
-                        </a>
-                    </li>
-                    <li class="contact-item">
-                        <div class="contact-info">
-                            <div class="pos-name">Pos Sekar</div>
-                            <div class="phone-container">
-                                <div class="phone-number">
-                                    <span class="icon"><i class="fab fa-whatsapp"></i></span>
-                                    <a href="https://wa.me/628113487038" target="_blank">0811-3487-038</a>
-                                </div>
-                                <button class="copy-btn" onclick="copyNumber('08113487038')">
-                                    <i class="far fa-copy"></i> Salin
-                                </button>
-                            </div>
-                        </div>
-                        <a href="https://maps.app.goo.gl/zXFiGxsn2ZjWced49" target="_blank" class="map-link">
-                            <span class="icon"><i class="fas fa-map-marker-alt"></i></span> Lihat di Google Maps
-                        </a>
-                    </li>
-                    <li class="contact-item">
-                        <div class="contact-info">
-                            <div class="pos-name">Pos Ngambon</div>
-                            <div class="phone-container">
-                                <div class="phone-number">
-                                    <span class="icon"><i class="fab fa-whatsapp"></i></span>
-                                    <a href="https://wa.me/628113487039" target="_blank">0811-3487-039</a>
-                                </div>
-                                <button class="copy-btn" onclick="copyNumber('08113487039')">
-                                    <i class="far fa-copy"></i> Salin
-                                </button>
-                            </div>
-                        </div>
-                        <a href="https://maps.app.goo.gl/SrJRemZiJRQ5EptP8" target="_blank" class="map-link">
-                            <span class="icon"><i class="fas fa-map-marker-alt"></i></span> Lihat di Google Maps
-                        </a>
-                    </li>
-                    <li class="contact-item">
-                        <div class="contact-info">
-                            <div class="pos-name">Pos Ngasem</div>
-                            <div class="phone-container">
-                                <div class="phone-number">
-                                    <span class="icon"><i class="fab fa-whatsapp"></i></span>
-                                    <a href="https://wa.me/6282349430055" target="_blank">0823-4943-0055</a>
-                                </div>
-                                <button class="copy-btn" onclick="copyNumber('082349430055')">
-                                    <i class="far fa-copy"></i> Salin
-                                </button>
-                            </div>
-                        </div>
-                        <a href="https://maps.app.goo.gl/H9jbz4PeyCXThy3b9" target="_blank" class="map-link">
-                            <span class="icon"><i class="fas fa-map-marker-alt"></i></span> Lihat di Google Maps
-                        </a>
-                    </li>
-                    <!-- Tambahan pos yang tertinggal -->
-                    <li class="contact-item">
-                        <div class="contact-info">
-                            <div class="pos-name">Pos Temayang</div>
-                            <div class="phone-container">
-                                <div class="phone-number">
-                                    <span class="icon"><i class="fab fa-whatsapp"></i></span>
-                                    <a href="https://wa.me/628113471447" target="_blank">0811-3471-447</a>
-                                </div>
-                                <button class="copy-btn" onclick="copyNumber('08113471447')">
-                                    <i class="far fa-copy"></i> Salin
-                                </button>
-                            </div>
-                        </div>
-                        <a href="https://maps.app.goo.gl/LPKW1obogFoxb4hL6/" target="_blank" class="map-link">
-                            <span class="icon"><i class="fas fa-map-marker-alt"></i></span> Lihat di Google Maps
-                        </a>
-                    </li>
-                    <li class="contact-item">
-                        <div class="contact-info">
-                            <div class="pos-name">Pos Ngraho</div>
-                            <div class="phone-container">
-                                <div class="phone-number">
-                                    <span class="icon"><i class="fab fa-whatsapp"></i></span>
-                                    <a href="https://wa.me/6282131219971" target="_blank">0821-3121-9971</a>
-                                </div>
-                                <button class="copy-btn" onclick="copyNumber('082131219971')">
-                                    <i class="far fa-copy"></i> Salin
-                                </button>
-                            </div>
-                        </div>
-                        <a href="https://maps.app.goo.gl/SE1VsvBqi2TRpEWVA/" target="_blank" class="map-link">
-                            <span class="icon"><i class="fas fa-map-marker-alt"></i></span> Lihat di Google Maps
-                        </a>
-                    </li>
-                    <li class="contact-item">
-                        <div class="contact-info">
-                            <div class="pos-name">Pos Sumberrejo</div>
-                            <div class="phone-container">
-                                <div class="phone-number">
-                                    <span class="icon"><i class="fab fa-whatsapp"></i></span>
-                                    <a href="https://wa.me/6282349430066" target="_blank">0823-4943-0066</a>
-                                </div>
-                                <button class="copy-btn" onclick="copyNumber('082349430066')">
-                                    <i class="far fa-copy"></i> Salin
-                                </button>
-                            </div>
-                        </div>
-                        <a href="https://maps.app.goo.gl/gn8WDdaYSt2RXRju5" target="_blank" class="map-link">
-                            <span class="icon"><i class="fas fa-map-marker-alt"></i></span> Lihat di Google Maps
-                        </a>
-                    </li>
-                </ul>
-                <div class="emergency-note">
-                    <i class="fas fa-exclamation-triangle"></i> Apabila contact whatsapp tertera centang satu, harap mencoba ulang atau melakukan panggilan biasa via pulsa
-                </div>
-            </div>
-            
-            <div class="links-section">
-                <a href="https://sadam.bojonegorokab.go.id/" target="_blank" class="link-button">
-                    <i class="fas fa-clipboard-list"></i> Permohonan Inspeksi
-                </a>
-                <a href="https://dindamkar.bojonegorokab.go.id/" target="_blank" class="link-button secondary">
-                    <i class="fas fa-globe"></i> Web Utama
-                </a>
-            </div>
-        </div>
+    <div class="acts">
+      <a class="btn wa" href="https://wa.me/62${d(t).slice(1)}" target="_blank" rel="noopener" aria-label="WhatsApp Pos ${n}">${I.wa}</a>
+      <a class="btn" href="tel:${d(t)}" aria-label="Telepon Pos ${n}">${I.tel}</a>
+      <a class="btn" href="https://maps.app.goo.gl/${m}" target="_blank" rel="noopener" aria-label="Lokasi Pos ${n} di Google Maps">${I.map}</a>
     </div>
-    
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Dinas Pemadam Kebakaran dan Penyelamatan Kabupaten Bojonegoro</p>
-            <p>Layanan Masyarakat 24 Jam</p>
-        </div>
-    </footer>
-
-    <script>
-        // Fungsi untuk menyalin nomor
-        function copyNumber(number) {
-            // Hapus karakter non-digit untuk format yang bersih
-            const cleanNumber = number.replace(/\D/g, '');
-            
-            navigator.clipboard.writeText(cleanNumber).then(function() {
-                // Tampilkan notifikasi
-                const notification = document.getElementById('copyNotification');
-                notification.classList.add('show');
-                
-                // Ubah teks tombol sementara
-                const button = event.target.closest('.copy-btn');
-                const originalText = button.innerHTML;
-                button.innerHTML = '<i class="fas fa-check"></i> Tersalin!';
-                button.classList.add('copied');
-                
-                // Sembunyikan notifikasi setelah 2 detik
-                setTimeout(function() {
-                    notification.classList.remove('show');
-                }, 2000);
-                
-                // Kembalikan teks tombol setelah 1.5 detik
-                setTimeout(function() {
-                    button.innerHTML = originalText;
-                    button.classList.remove('copied');
-                }, 1500);
-                
-            }).catch(function(err) {
-                console.error('Gagal menyalin teks: ', err);
-                alert('Gagal menyalin nomor. Silakan salin manual: ' + cleanNumber);
-            });
-        }
-
-        // Fungsi untuk fallback jika clipboard API tidak tersedia
-        if (!navigator.clipboard) {
-            // Fallback untuk browser lama
-            const copyButtons = document.querySelectorAll('.copy-btn');
-            copyButtons.forEach(button => {
-                button.addEventListener('click', function(e) {
-                    const number = this.getAttribute('onclick').match(/'([^']+)'/)[1];
-                    const cleanNumber = number.replace(/\D/g, '');
-                    
-                    const textArea = document.createElement('textarea');
-                    textArea.value = cleanNumber;
-                    document.body.appendChild(textArea);
-                    textArea.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(textArea);
-                    
-                    alert('Nomor disalin: ' + cleanNumber);
-                });
-            });
-        }
-    </script>
+  </div>`).join('');
+</script>
 </body>
 </html>
-
